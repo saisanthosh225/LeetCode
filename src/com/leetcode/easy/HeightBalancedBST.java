@@ -2,7 +2,7 @@ package com.leetcode.easy;
 
 public class HeightBalancedBST {
 	public static void main(String a[]) {
-	    int[] inputArray = {1,2,2,3,4,4,3,5,6,7,8,8,7,6,5};
+	    int[] inputArray = {-10,-3,0,5,9};
 		System.out.println(createBST(inputArray, 0, inputArray.length - 1));
 	}
 	

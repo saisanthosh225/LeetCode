@@ -6,7 +6,7 @@ import java.util.Map;
 
 public class LongestSubstring {
     public static void main(String[] args) {
-        String s = "abba";
+        String s = "abcabcbb";
         System.out.print(longestSubstring(s));
     }
 

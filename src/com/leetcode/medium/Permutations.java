@@ -7,10 +7,11 @@ import java.util.List;
 public class Permutations {
     public static void main(String a[]) {
         int[] nums = {1, 2, 3};
-        System.out.println(permute(nums));
+        System.out.println(permuteArray(nums));
+        System.out.println(permuteString("abc"));
     }
 
-    private static List<List<Integer>> permute(int[] nums) {
+    private static List<List<Integer>> permuteArray(int[] nums) {
         List<List<Integer>> results = new ArrayList<>();
         getPermutation(0, nums, results);
         return results;
@@ -36,5 +37,28 @@ public class Permutations {
         int temp = nums[i];
         nums[i] = nums[j];
         nums[j] = temp;
+    }
+
+    private static List<String> permuteString(String str) {
+        List<String> results = new ArrayList<>();
+        int n = str.length();
+        if (n == 0) {
+            return results;
+        }
+        stringPermutations("", str, results);
+        return results;
+    }
+
+    private static void stringPermutations(String prefix, String suffix, List<String> results) {
+        if (suffix.length() == 0) {
+            results.add(prefix);
+        } else {
+            for (int i = 0 ; i < suffix.length(); i++) {
+                stringPermutations(
+                        prefix + suffix.charAt(i),
+                        suffix.substring(0, i) + suffix.substring(i + 1, suffix.length()),
+                        results);
+            }
+        }
     }
 }

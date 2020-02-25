@@ -10,14 +10,13 @@ public class HouseRobber {
 		if(nums.length==0) return 0;
 		int prev = 0;
         int cur = nums[0];
-        
+
         for (int i = 2; i <= nums.length; i++) {
             int temp = Math.max(cur , nums[i-1] + prev);
-            
             prev = cur;
             cur = temp;
         }
-        
+
         return cur;
 	}
 }

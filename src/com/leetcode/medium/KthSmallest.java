@@ -3,14 +3,14 @@ package com.leetcode.medium;
 public class KthSmallest {
     public static void main(String a[]) {
         BinarySearchTree bst = new BinarySearchTree();
-        Integer[] inputArray1 = {5,3,6,2,4,null,null,1};
+        Integer[] inputArray1 = {3,1,4,2};
         bst.constructBSTFromArray(inputArray1);
-        System.out.println(kthSmallest(bst.root, 3));
+        System.out.println(kthSmallest(bst.bstRoot, 3));
     }
 
     private static int kthSmallest(TreeNode root, int k) {
         int count = 0;
-        int kthSmallest = Integer.MIN_VALUE;
+        int kthSmallest = 0;
         TreeNode current = root;
         while (current != null) {
             if (current.left == null) {

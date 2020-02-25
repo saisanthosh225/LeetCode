@@ -20,10 +20,10 @@ public class CountAndSay {
 	            int count = 1;
 	            
 	            char []arr = str.toCharArray(); 
-	            for (int j = 1; j < arr.length; j++) {
-	                if (arr[j] != arr[j - 1]) {
+	            for (int j = 0; j < arr.length - 1; j++) {
+	                if (arr[j] != arr[j + 1]) {
 	                    result = result + count;
-	                    result = result + arr[j -1];
+	                    result = result + arr[j];
 	                    count = 1;
 	                } else {
 	                    count++;
