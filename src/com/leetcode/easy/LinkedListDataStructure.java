@@ -73,7 +73,7 @@ class LinkedList<T> implements Iterable<T> {
 	void reverse() {
 		Node<T> current = head;
 		Node<T> prev = null;
-		Node<T> next = null;
+		Node<T> next;
 		if (size() == 1) {
 			return;
 		}

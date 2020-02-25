@@ -2,7 +2,7 @@ package com.leetcode.medium;
 
 public class SetMatrixZeros {
     public static void main(String[] args) {
-        int[][] matrix = {{0,1,2,0},{3,4,5,2},{1,3,1,5}};
+        int[][] matrix = {{1,1,1},{1,0,1},{1,1,1}};
         setMatrixZeros(matrix);
     }
 
@@ -16,12 +16,14 @@ public class SetMatrixZeros {
         for (int i = 0; i < matrix[0].length; i++) {
             if (matrix[0][i] == 0) {
                 rowZero = true;
+                break;
             }
         }
 
         for (int j = 0; j < matrix.length; j++) {
             if (matrix[j][0] == 0) {
                 colZero = true;
+                break;
             }
         }
 

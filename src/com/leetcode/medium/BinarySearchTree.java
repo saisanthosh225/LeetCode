@@ -159,7 +159,7 @@ public class BinarySearchTree {
 
         for (int i = 1; i < inputArray.length; i++) {
             TreeNode tempNode = null;
-            while (!stack.isEmpty() && inputArray[i] > stack.peek().data) {
+            while (!stack.isEmpty() && inputArray[i] != null && inputArray[i] > stack.peek().data) {
                 tempNode = stack.pop();
             }
 

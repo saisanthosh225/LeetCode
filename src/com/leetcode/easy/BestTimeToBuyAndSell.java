@@ -28,26 +28,25 @@ public class BestTimeToBuyAndSell {
     }
 	
 	static int maxProfitTwoTransactions(int[] prices) {
-		int n = prices.length;
-        if (n == 0) {
-            return 0;
+	    int n = prices.length;
+		int maxElement = prices[n - 1];
+		int[] profit = new int[n];
+		for (int i = n - 2; i >= 0; i--) {
+		    if (prices[i] > maxElement) {
+		        maxElement = prices[i];
+            }
+		    profit[i] = Math.max(profit[i + 1], maxElement - prices[i]);
         }
-        int[] profit = new int[n];
-        int maxElement = prices[n - 1];
-        for (int i = n - 2; i >= 0; i--) {
-            if (prices[i] > maxElement) {
-            	maxElement = prices[i];
-            } 
-            profit[i] = Math.max(profit[i + 1], maxElement - prices[i]);
+
+		int minElement = prices[0];
+		for (int i = 1; i < n; i++) {
+		    if (prices[i] < minElement) {
+		        minElement = prices[i];
+            }
+
+		    profit[i] = Math.max(profit[i - 1], profit[i] + (prices[i] - minElement));
         }
-        
-        int minElement = prices[0];
-        for (int i = 1; i < n; i++) {
-        	if (prices[i] < minElement) {
-        		minElement = prices[i];
-        	}
-        	profit[i] = Math.max(profit[i-1], profit[i] + (prices[i]-minElement) ); 
-        }
-        return profit[n - 1];
+
+		return profit[n - 1];
     }
 }
